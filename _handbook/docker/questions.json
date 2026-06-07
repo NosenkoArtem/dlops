@@ -1,0 +1,152 @@
+[
+  {
+    "question": "Кого из них можно отдать другому человеку и почти быть уверенным, что у него всё заработает?",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Dockerfile",
+        "correct": false,
+        "feedback": "Нет. Например, пока вы его передаёте, pypi может выпилить какую-то библиотеку и она не установится при сборке образа"
+      },
+      {
+        "answer": "Docker image",
+        "correct": true,
+        "feedback": "Всё так!"
+      },
+      {
+        "answer": "Docker container",
+        "correct": false,
+        "feedback": "Контейнер - это запущенный процесс. Как его передать - загадка:)"
+      },
+      {
+        "answer": "Docker ignore",
+        "correct": false,
+        "feedback": "Ну у вас и шуточки..."
+      }
+    ]
+  },
+  {
+    "question": "Какой вариант правильный",
+    "type": "many_choice",
+    "code": "# 1:\nCOPY . .\nRUN pip install --no-cache-dir -r requirements.txt\n\n#2:\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .",
+    "answers": [
+      {
+        "answer": "1",
+        "correct": false,
+        "feedback": "В таком случае при каждом изменении кода вам нужно будет заново устанавливать все библиотеки"
+      },
+      {
+        "answer": "2",
+        "correct": true,
+        "feedback": "Всё так! Теперь если поменяете строчку кода, то не нужно будет дожидаться установки всех библиотек. Шаг с установкой библиотек стоит до копирования кода и он будет закеширован"
+      }
+    ]
+  },
+  {
+    "question": "Кого из них можно остановить?",
+    "type": "many_choice",
+    "answer_cols": 3,
+    "answers": [
+      {
+        "answer": "Dockerfile",
+        "correct": false,
+        "feedback": "Пожалуйста, не говорите, что можете остановить Dockerfile на собеседовании"
+      },
+      {
+        "answer": "Docker image",
+        "correct": false,
+        "feedback": "Docker image это просто бинарный файл. Файлы мы останавливать не умеем"
+      },
+      {
+        "answer": "Docker container",
+        "correct": true,
+        "feedback": "Верно! Контейнер - это процесс, его мы можем остановить"
+      }
+    ]
+  },
+  {
+    "question": "Куда можно пойти, чтобы найти базовый образ для вашего приложения?",
+    "type": "many_choice",
+    "answer_cols": 3,
+    "answers": [
+      {
+        "answer": "github",
+        "correct": false,
+        "feedback": "Здесь мы воруем код"
+      },
+      {
+        "answer": "dockerhub",
+        "correct": true,
+        "feedback": "Верно!"
+      },
+      {
+        "answer": "huggingface hub",
+        "correct": false,
+        "feedback": "Здесь мы воруем модели"
+      }
+    ]
+  },
+  {
+    "question": "Какие команды подходят для запущенного контейнера?",
+    "type": "many_choice",
+    "answer_cols": 3,
+    "answers": [
+      {
+        "answer": "build",
+        "correct": false,
+        "feedback": "build - это для образов"
+      },
+      {
+        "answer": "logs",
+        "correct": true,
+        "feedback": "Верно! Можно посмотреть на stdout запущенного контейнера"
+      },
+      {
+        "answer": "push",
+        "correct": false,
+        "feedback": "Пушить можно образ, а не контейнер"
+      },
+      {
+        "answer": "stop",
+        "correct": true,
+        "feedback": "Верно! Контейнер можно остановить"
+      },
+      {
+        "answer": "kill",
+        "correct": true,
+        "feedback": "Верно!"
+      },
+      {
+        "answer": "ps",
+        "correct": false,
+        "feedback": "docker ps покажет табличку по всем запущенным контейнерам, а не по конкретному"
+      }
+    ]
+  },
+  {
+    "question": "Без какой директивы невозможен ни один Dockerfile",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "FROM",
+        "correct": true,
+        "feedback": "Верно!"
+      },
+      {
+        "answer": "RUN",
+        "correct": false,
+        "feedback": "Без нее можно, можете проверить сами:)"
+      },
+      {
+        "answer": "COPY",
+        "correct": false,
+        "feedback": "Без COPY можно обойтись"
+      },
+      {
+        "answer": "CMD",
+        "correct": false,
+        "feedback": "Без команды заработает"
+      }
+    ]
+  }
+]

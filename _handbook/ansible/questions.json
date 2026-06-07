@@ -1,0 +1,51 @@
+[
+  {
+    "question": "В каком файле описываются переменные и перечисляются хосты?",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "inventory.ini",
+        "correct": true,
+        "feedback": "Всё так!"
+      },
+      {
+        "answer": "my-playbook.yaml",
+        "correct": false,
+        "feedback": "Не-а"
+      }
+    ]
+  },
+  {
+    "question": "Чтобы сделать деплой при помощи ansible, его нужно установить на компьюторе",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "С которого будем деплоить",
+        "correct": true,
+        "feedback": "Всё так! Установить ansible достаточно только на компьютер, с которого деплоим"
+      },
+      {
+        "answer": "На который будем деплоить",
+        "correct": false,
+        "feedback": " Зато теперь можно узнать правильный ответ методом исключения:)"
+      }
+    ]
+  },
+  {
+    "question": "Какой из шаблонов template.sh написан правильно",
+    "type": "many_choice",
+    "answers": [
+      {
+        "code": "#!/bin/bash\necho \"hello world!\"",
+        "correct": true,
+        "feedback": "Правильно! без #!/bin/bash всё поломается"
+      },
+      {
+        "code": "echo \"hello world!\"",
+        "correct": false,
+        "feedback": "Такой вариант не сработает"
+      }
+    ]
+  }
+
+]

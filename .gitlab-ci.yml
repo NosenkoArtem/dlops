@@ -1,0 +1,27 @@
+stages:
+  - build
+  - deploy
+
+jupyter-build:
+  stage: build
+  image: python:3.12
+  script:
+    - pip3 install jupyter-book==1.0.4 jupyterquiz notebook
+    - rm -rf _handbook/_build
+    - jupyter-book build _handbook/
+  artifacts:
+    paths:
+      - _handbook/_build/
+  tags:
+    - build
+
+pages:
+  stage: deploy
+  image: busybox:latest
+  script:
+    - mv _handbook/_build/html public
+  artifacts:
+    paths:
+      - public
+  tags:
+    - build

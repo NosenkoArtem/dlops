@@ -1,0 +1,78 @@
+[
+  {
+    "question": "DI-контейнеры нужны только для того, чтобы работать с базой данных?",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Да",
+        "correct": false,
+        "feedback": "Выше были примеры не только для баз"
+      },
+      {
+        "answer": "Нет",
+        "correct": true,
+        "feedback": "Всё так! DI помогает нам удобно собирать приложение или его части и подменять зависимости. DI может отлично использоваться и в приложениях без баз данных"
+      }
+    ]
+  },
+  {
+    "question": "Если на каждый запрос нужно делать предсказание такой моделью, то наш выбор",
+    "code": "class Model:\n    def __init__(self, config):\n        self._model = torch.jit.load(config.large_model.pt)\n\n    def predict(self, image):\n        with torch.no_grad():\n            return self._model(image)",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Factory(Model, config=config)",
+        "correct": false,
+        "feedback": "В таком случае каждый запрос будем долго ждать, пока модель считается с диска"
+      },
+      {
+        "answer": "Singleton(Model, config=config)",
+        "correct": true,
+        "feedback": "Всё так! Подгрузим модель только для первого запроса, а на следующих не будем терять на этом времени"
+      }
+    ]
+  },
+  {
+    "question": "Как называются эти ребята: Factory, Singleton",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Провайдеры",
+        "correct": true,
+        "feedback": "Правильно!"
+      },
+      {
+        "answer": "Резолверы",
+        "correct": false,
+        "feedback": "Не-а:)"
+      },
+      {
+        "answer": "Координаторы",
+        "correct": false,
+        "feedback": "А вот и нет"
+      },
+      {
+        "answer": "Паттерны ООП",
+        "correct": false,
+        "feedback": "Вообще да, но не в контексте этого гайда"
+      }
+    ]
+  },
+  {
+    "question": "Какой вариант правильнее",
+    "code": "# 1:\ndef download_smth():\n    url = 'http://some-domain/image.jpg'\n    return requests.get(url).content\n#2:\ndef download_smth(url):\n    return requests.get(url).content",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "1",
+        "correct": false,
+        "feedback": "Прибитая url сковывает нас и заставляет качать только её"
+      },
+      {
+        "answer": "2",
+        "correct": true,
+        "feedback": "Всё так! Здесь выделена зависимость url. Благодаря этому мы можем скачать контент по любому url, который нам понадобится"
+      }
+    ]
+  }
+]

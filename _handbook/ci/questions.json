@@ -1,0 +1,108 @@
+[
+  {
+    "question": "Какое утверждение правильное",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Джоба состоит из стейджей",
+        "correct": false,
+        "feedback": ":("
+      },
+      {
+        "answer": "Стейдж состоит из джобов",
+        "correct": true,
+        "feedback": "Правильно!"
+      }
+    ]
+  },
+  {
+    "question": "Какие типы есть у переменной в Gitlab-CI",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Variable",
+        "correct": true,
+        "feedback": "Правильно!"
+      },
+      {
+        "answer": "File",
+        "correct": true,
+        "feedback": "Правильно!"
+      },
+      {
+        "answer": "Socket",
+        "correct": false,
+        "feedback": "Такого типа нет"
+      }
+    ]
+  },
+  {
+    "question": "Я хочу скачать модель в одной джобе, а затем переиспользовать скачанное в других. Какое ключевое слово мне поможет?",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "artifacts",
+        "correct": true,
+        "feedback": "Правильно!"
+      },
+      {
+        "answer": "image",
+        "correct": false,
+        "feedback": "image тут не помощник"
+      },
+      {
+        "answer": "include",
+        "correct": false,
+        "feedback": "image тут не помощник"
+      },
+      {
+        "answer": "before_script",
+        "correct": false,
+        "feedback": "Не-а"
+      }
+    ]
+  },
+  {
+    "question": "При помощи какого ключевого слова можно запустить в CI-пайплайне подпайплайн?",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "schedule",
+        "correct": false,
+        "feedback": "Что-то про расписание, а нам бы просто запустить"
+      },
+      {
+        "answer": "trigger",
+        "correct": true,
+        "feedback": "Правильно!"
+      },
+      {
+        "answer": "run",
+        "correct": false,
+        "feedback": "Нет такого слова:)"
+      },
+      {
+        "answer": "launch",
+        "correct": false,
+        "feedback": "Нет такого слова:)"
+      }
+    ]
+  },
+  {
+    "question": "Корректен ли такой пайплайн?",
+    "code": "image:ubuntu:20.04\nhello_world:\n  script:\n    - echo Hello!",
+    "type": "many_choice",
+    "answers": [
+      {
+        "answer": "Да",
+        "correct": false,
+        "feedback": "А если присмотреться?:)"
+      },
+      {
+        "answer": "Нет",
+        "correct": true,
+        "feedback": "Забыли указать stage'ы, такое не сработает!"
+      }
+    ]
+  }
+]

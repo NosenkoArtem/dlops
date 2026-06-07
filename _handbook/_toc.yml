@@ -1,0 +1,14 @@
+# Table of contents
+# Learn more at https://jupyterbook.org/customize/toc.html
+
+format: jb-book
+root: intro
+chapters:
+- file: gitlab-staging/gitlab-staging.md
+- file: di-containers/di.md
+- file: linters/linters.md
+- file: testing/testing.md
+- file: docker/docker.md
+- file: ci/ci.md
+- file: ansible/ansible.md
+- file: torchserve/torchserve.md
