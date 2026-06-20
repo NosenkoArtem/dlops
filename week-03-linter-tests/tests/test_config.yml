@@ -1,0 +1,37 @@
+poster_classifier:
+  model_path: 'weights/genres.onnx'
+  providers: ['CPUExecutionProvider']
+  threshold: 0.5
+  size: [224, 224]
+  classes:
+    Action: 0
+    Adventure: 1
+    Animation: 2
+    Biography: 3
+    Comedy: 4
+    Crime: 5
+    Documentary: 6
+    Drama: 7
+    Family: 8
+    Fantasy: 9
+    History: 10
+    Horror: 11
+    Music: 12
+    Musical: 13
+    Mystery: 14
+    N/A: 15
+    News: 16
+    Romance: 17
+    Sci-Fi: 18
+    Short: 19
+    Sport: 20
+    Thriller: 21
+    War: 22
+    Western: 23
+
+rotate_classifier:
+  model_path: 'weights/rotate.onnx'
+  providers: ['CPUExecutionProvider']
+  size: [224, 224]
+  rotate_codes: [2, 1, 0, 3]
+
