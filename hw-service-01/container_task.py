@@ -82,8 +82,6 @@ class Statistics:
             'total_size_mb': round(total_size / 1024 / 1024, 3),
         }
 
-        return res
-
 
 class Container(DeclarativeContainer):
     """your-code-here"""
