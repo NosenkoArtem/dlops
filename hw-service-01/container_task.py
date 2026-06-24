@@ -2,6 +2,7 @@ import os
 import typing as tp
 
 import requests
+from dependency_injector import providers
 from dependency_injector.containers import DeclarativeContainer
 
 
@@ -32,12 +33,13 @@ class Storage:
         (для 2-й части задания)
         возвращает список всех content_id, которые мы скачали
         """
-
-        res = []
-
-        # your code here
-
-        return res
+        dir_path = self._config['dir_path']
+        if not os.path.isdir(dir_path):
+            return []
+        return [
+            name for name in os.listdir(dir_path)
+            if os.path.isfile(self._get_path(name))
+        ]
 
     def _get_path(self, content_id: str):
         return os.path.join(self._config['dir_path'], content_id)
@@ -67,18 +69,28 @@ class Statistics:
         вам может понадобиться функция os.path.getsize и методы list_ids и get_path у Storage
         """
 
-        res = {
-            'n_files': 0,
-            'total_size_mb': 0,
-        }
-
         # your code here
+        ids = self._storage.list_ids()
+        total_size = 0
+        for content_id in ids:
+            path = self._storage.get_path(content_id)
+            if path:
+                total_size += os.path.getsize(path)
+
+        return {
+            'n_files': len(ids),
+            'total_size_mb': round(total_size / 1024 / 1024, 3),
+        }
 
         return res
 
 
 class Container(DeclarativeContainer):
     """your-code-here"""
+    config = providers.Configuration()
+    storage = providers.Singleton(Storage, config=config.storage) # используем singleton, чтобы при каждом обращении к контейнеру возвращался один и тот же объект Storage
+    downloader = providers.Factory(Downloader, storage=storage)
+    statistics = providers.Factory(Statistics, storage=storage)
 
 
 def task1():
@@ -93,10 +105,10 @@ def task1():
         },
     }
 
-    container = ...
+    container = Container()
     container.config.from_dict(config)
 
-    downloader = ...
+    downloader = container.downloader()
 
     downloader.download(
         'https://hips.hearstapps.com/hmg-prod/images/cute-cat-photos-1593441022.jpg',
@@ -118,11 +130,11 @@ def task2():
         },
     }
 
-    container = ...
+    container = Container()
     container.config.from_dict(config)
 
-    with container.config.override(...):  # (нужно подменить test_dir на какое-то другое значение)
-        downloader = ...
+    with container.config.override({'storage': {'dir_path': 'new_dir'}}):  # (нужно подменить test_dir на какое-то другое значение)
+        downloader = container.downloader()
         downloader.download(
             'https://hips.hearstapps.com/hmg-prod/images/cute-cat-photos-1593441022.jpg',
             'image.jpg',
@@ -139,5 +151,5 @@ if __name__ == '__main__':
     downloader = Downloader(storage)
     downloader.download('https://hips.hearstapps.com/hmg-prod/images/cute-cat-photos-1593441022.jpg', 'image.jpg')
 
-    # task1()
-    # task2()
+    task1()
+    task2()

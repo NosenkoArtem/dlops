@@ -1,5 +1,5 @@
 import uvicorn
-from dependency_injector.wiring import inject, Provide
+from dependency_injector.wiring import inject, Provide, providers
 from fastapi import FastAPI, APIRouter, Depends, Response
 
 from container_task import Container, Downloader, Storage, Statistics
@@ -11,12 +11,12 @@ router = APIRouter()
 @inject
 def get_content(
     content_id: str,
-    storage: Storage = ...  # your code here,
+    storage: Storage = Depends(Provide[Container.storage]),
 ):
-    # return content here
-    return {
-        'content': 'ok!',
-    }
+    content = storage.get(content_id)
+    if content is None:
+        return Response(status_code=404)
+    return Response(content=content, media_type='image/jpeg')
 
 
 @router.post('/save_content')
@@ -24,21 +24,19 @@ def get_content(
 def save_content(
     content_url: str,
     content_id: str,
-    downloader: Downloader = ...,  # your code here,
+    downloader: Downloader = Depends(Provide[Container.downloader]),
 ):
     # download content here
-
-    return 'ok!'
+    downloader.download(content_url, content_id)
+    return {'status': 'ok'}
 
 
 @router.post('/statistic')
 @inject
 def get_statistics(
-    statistics: Statistics = ...,  # your code here
+    statistics: Statistics = Depends(Provide[Container.statistics]),
 ):
-    # get statistic here
-
-    return {}
+    return statistics.get_statistics()
 
 
 def create_app():
