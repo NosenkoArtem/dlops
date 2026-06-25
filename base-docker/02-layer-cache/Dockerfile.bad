@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# ПЛОХО: код копируем ДО установки зависимостей.
+# Любая правка app.py меняет этот слой — и весь pip install ниже
+# пересобирается заново, даже если requirements.txt не трогали.
+COPY . .
+RUN pip install --no-cache-dir -r requirements.txt
+
+CMD ["python", "app.py"]

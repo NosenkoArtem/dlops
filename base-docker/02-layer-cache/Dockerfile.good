@@ -1,0 +1,14 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# ХОРОШО: сначала только requirements.txt.
+# Слой с установкой зависимостей кэшируется и переиспользуется,
+# пока не менялся requirements.txt. Правки кода его НЕ ломают.
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# код копируем последним — он меняется чаще всего
+COPY . .
+
+CMD ["python", "app.py"]
