@@ -1,0 +1,8 @@
+torch
+numpy
+pandas
+pydantic
+black
+pytest
+wemake-python-styleguide
+

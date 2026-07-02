@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  model-inferense:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: prod
+    depends_on:
+      download-model:
+        condition: service_completed_successfully
+    ports:
+      - 8000:8000
+    volumes:
+      - model:/app/data:ro
+
+  download-model:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: model-downloader
+      args:
+        - FILE_SERVER_URL=http://host.docker.internal:8083
+    volumes:
+      - model:/app/data:rw
+
+volumes:
+  model:

@@ -1,0 +1,10 @@
+#!/bin/bash
+url=$1
+
+status_code=$(curl --write-out %{http_code} --silent --output /dev/null $1)
+echo -n "GET $url - $status_code    " 
+if [[ "$status_code" -ne 200 ]] ; then
+  exit 1
+else
+  exit 0
+fi

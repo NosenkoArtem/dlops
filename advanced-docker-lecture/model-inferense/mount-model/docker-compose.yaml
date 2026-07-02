@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  model-inferense:
+    image: model-inferense:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 8000:8000
+    volumes:
+      - ./data/model.cbm:/app/data/model.cbm:ro

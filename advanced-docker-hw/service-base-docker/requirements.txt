@@ -1,0 +1,14 @@
+requests==2.32.3
+fastapi==0.78.0
+numpy==1.23.0
+omegaconf==2.2.2
+opencv-python==4.6.0.66
+pytest==7.1.2
+pytest-cov==3.0.0
+uvicorn==0.18.2
+dependency-injector==4.39.1
+python-multipart==0.0.5
+anyio==3.6.2
+wemake-python-styleguide==0.19.2
+onnxruntime==1.19.0
+
