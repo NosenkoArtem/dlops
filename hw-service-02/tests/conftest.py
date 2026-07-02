@@ -17,9 +17,9 @@ def test_image():
 @pytest.fixture
 def test_directory():
     dir_path = 'tests-dir'
-    # !!! create test directory here
+    os.makedirs(dir_path, exist_ok=True)
     yield dir_path
-    # !!! remove test directory here
+    shutil.rmtree(dir_path, ignore_errors=True)
 
 
 @pytest.fixture
