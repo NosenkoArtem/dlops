@@ -1,0 +1,13 @@
+venv
+
+.idea
+*.pt
+*.pth
+*.onnx
+*__pycache__*
+output/*.json
+.python-version
+.pytest_cache
+*.bin
+*.safetensors
+
