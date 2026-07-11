@@ -5,3 +5,4 @@ venv
 *htmlcov*
 *.idea*
 *__pycache__*
+weights/*.onnx
