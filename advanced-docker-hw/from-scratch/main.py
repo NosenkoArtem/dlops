@@ -1,12 +1,16 @@
-import os
 import logging
+import os
+import time
+from urllib.error import URLError
+from urllib.request import urlopen
+
 from qdrant_client import QdrantClient
 from qdrant_client.models import (
     Distance,
-    VectorParams,
     PointStruct,
-    UpdateStatus,
     ScoredPoint,
+    UpdateStatus,
+    VectorParams,
 )
 
 logging.basicConfig(level=logging.INFO)
@@ -15,10 +19,27 @@ QDRANT_URL = os.environ.get("QDRANT_URL", "http://localhost:6333")
 TEST_COLLECTION = "test_collection"
 
 
+def wait_for_qdrant(url: str, timeout_seconds: int = 30) -> None:
+    deadline = time.time() + timeout_seconds
+    last_error: Exception | None = None
+
+    while time.time() < deadline:
+        try:
+            with urlopen(f"{url}/", timeout=2) as response:
+                if response.status < 500:
+                    return
+        except (ConnectionError, TimeoutError, URLError) as exc:
+            last_error = exc
+            time.sleep(1)
+
+    raise RuntimeError(f"Qdrant did not become ready at {url}: {last_error}")
+
+
 def get_client() -> QdrantClient:
     logger.info("Connect to qdrant")
+    wait_for_qdrant(QDRANT_URL)
     client = QdrantClient(QDRANT_URL)
-    logger.info("Connection sucess")
+    logger.info("Connection success")
     return client
 
 
