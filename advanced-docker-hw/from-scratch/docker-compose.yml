@@ -9,5 +9,16 @@ services:
       - qdrant_storage:/qdrant/storage
     restart: unless-stopped
 
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: from-scratch-app
+    environment:
+      QDRANT_URL: http://qdrant:6333
+    depends_on:
+      - qdrant
+    restart: "no"
+
 volumes:
   qdrant_storage:
