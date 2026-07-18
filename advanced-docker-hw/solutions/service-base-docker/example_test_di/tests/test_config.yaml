@@ -1,0 +1,5 @@
+database:
+  folder: tests/test_db_data
+
+model:
+  device: cpu

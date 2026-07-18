@@ -1,0 +1,44 @@
+services:
+  model-inference:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+      target: prod
+    ports:
+      - "8080:80"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+
+  model-inference-with-download:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+      target: prod-without-model
+    depends_on:
+      download_model:
+        condition: service_completed_successfully
+    ports:
+      - "8081:80"
+    volumes:
+      - model:/app/weights:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+
+  download_model:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+      target: model-downloader
+    volumes:
+      - model:/app/weights:rw
+
+volumes:
+  model:

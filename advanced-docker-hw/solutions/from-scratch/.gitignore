@@ -1,0 +1,9 @@
+venv
+.venv
+*.onnx
+*.pytest_cache
+*.coverage
+*htmlcov*
+*.idea*
+*__pycache__*
+.env
