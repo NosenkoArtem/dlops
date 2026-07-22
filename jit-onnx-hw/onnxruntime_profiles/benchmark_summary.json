@@ -1,0 +1,333 @@
+{
+  "logical_cpu_count": 16,
+  "best_cpu_config": {
+    "profile_name": "run_cpu_intra_8",
+    "execution_mode": "sequential",
+    "intra_op_num_threads": 8,
+    "inter_op_num_threads": 0
+  },
+  "results": [
+    {
+      "profile_name": "run_cpu",
+      "model_path": "exported_model.onnx",
+      "profile_path": "onnxruntime_profiles\\run_cpu.json",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "warmup_iters": 3,
+      "profile_iters": 25,
+      "profiled_iters": 1,
+      "mean_ms": 229.73484,
+      "median_ms": 208.5463000000001,
+      "p95_ms": 297.11195999999984,
+      "settings": {
+        "execution_mode": "default_sequential",
+        "intra_op_num_threads": 0,
+        "inter_op_num_threads": 0,
+        "graph_optimization_level": "default_enable_all"
+      }
+    },
+    {
+      "profile_name": "run_cpu_intra_1",
+      "model_path": "exported_model.onnx",
+      "profile_path": "onnxruntime_profiles\\run_cpu_intra_1.json",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "warmup_iters": 3,
+      "profile_iters": 25,
+      "profiled_iters": 1,
+      "mean_ms": 1525.2385600000007,
+      "median_ms": 1707.5277,
+      "p95_ms": 1847.9481199999993,
+      "settings": {
+        "execution_mode": "sequential",
+        "intra_op_num_threads": 1,
+        "inter_op_num_threads": 0,
+        "graph_optimization_level": "default_enable_all"
+      }
+    },
+    {
+      "profile_name": "run_cpu_intra_4",
+      "model_path": "exported_model.onnx",
+      "profile_path": "onnxruntime_profiles\\run_cpu_intra_4.json",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "warmup_iters": 3,
+      "profile_iters": 25,
+      "profiled_iters": 1,
+      "mean_ms": 471.8098599999996,
+      "median_ms": 471.080299999997,
+      "p95_ms": 495.32303999999954,
+      "settings": {
+        "execution_mode": "sequential",
+        "intra_op_num_threads": 4,
+        "inter_op_num_threads": 0,
+        "graph_optimization_level": "default_enable_all"
+      }
+    },
+    {
+      "profile_name": "run_cpu_intra_8",
+      "model_path": "exported_model.onnx",
+      "profile_path": "onnxruntime_profiles\\run_cpu_intra_8.json",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "warmup_iters": 3,
+      "profile_iters": 25,
+      "profiled_iters": 1,
+      "mean_ms": 218.79504399999635,
+      "median_ms": 192.17659999999626,
+      "p95_ms": 384.7507599999971,
+      "settings": {
+        "execution_mode": "sequential",
+        "intra_op_num_threads": 8,
+        "inter_op_num_threads": 0,
+        "graph_optimization_level": "default_enable_all"
+      }
+    },
+    {
+      "profile_name": "run_cpu_intra_16",
+      "model_path": "exported_model.onnx",
+      "profile_path": "onnxruntime_profiles\\run_cpu_intra_16.json",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "warmup_iters": 3,
+      "profile_iters": 25,
+      "profiled_iters": 1,
+      "mean_ms": 1114.0152799999994,
+      "median_ms": 1104.5680999999945,
+      "p95_ms": 1196.9552800000001,
+      "settings": {
+        "execution_mode": "sequential",
+        "intra_op_num_threads": 16,
+        "inter_op_num_threads": 0,
+        "graph_optimization_level": "default_enable_all"
+      }
+    },
+    {
+      "profile_name": "run_cpu_inter_1",
+      "model_path": "exported_model.onnx",
+      "profile_path": "onnxruntime_profiles\\run_cpu_inter_1.json",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "warmup_iters": 3,
+      "profile_iters": 25,
+      "profiled_iters": 1,
+      "mean_ms": 1578.0945720000025,
+      "median_ms": 1582.3629999999866,
+      "p95_ms": 1632.681220000009,
+      "settings": {
+        "execution_mode": "parallel",
+        "intra_op_num_threads": 1,
+        "inter_op_num_threads": 1,
+        "graph_optimization_level": "default_enable_all"
+      }
+    },
+    {
+      "profile_name": "run_cpu_inter_4",
+      "model_path": "exported_model.onnx",
+      "profile_path": "onnxruntime_profiles\\run_cpu_inter_4.json",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "warmup_iters": 3,
+      "profile_iters": 25,
+      "profiled_iters": 1,
+      "mean_ms": 1194.777839999997,
+      "median_ms": 975.6320000000187,
+      "p95_ms": 1682.1785200000022,
+      "settings": {
+        "execution_mode": "parallel",
+        "intra_op_num_threads": 1,
+        "inter_op_num_threads": 4,
+        "graph_optimization_level": "default_enable_all"
+      }
+    },
+    {
+      "profile_name": "run_cpu_inter_8",
+      "model_path": "exported_model.onnx",
+      "profile_path": "onnxruntime_profiles\\run_cpu_inter_8.json",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "warmup_iters": 3,
+      "profile_iters": 25,
+      "profiled_iters": 1,
+      "mean_ms": 1603.8744159999985,
+      "median_ms": 1614.7041000000115,
+      "p95_ms": 1681.2257799999827,
+      "settings": {
+        "execution_mode": "parallel",
+        "intra_op_num_threads": 1,
+        "inter_op_num_threads": 8,
+        "graph_optimization_level": "default_enable_all"
+      }
+    },
+    {
+      "profile_name": "run_cpu_inter_16",
+      "model_path": "exported_model.onnx",
+      "profile_path": "onnxruntime_profiles\\run_cpu_inter_16.json",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "warmup_iters": 3,
+      "profile_iters": 25,
+      "profiled_iters": 1,
+      "mean_ms": 1569.2568439999982,
+      "median_ms": 1562.010799999996,
+      "p95_ms": 1669.627279999986,
+      "settings": {
+        "execution_mode": "parallel",
+        "intra_op_num_threads": 1,
+        "inter_op_num_threads": 16,
+        "graph_optimization_level": "default_enable_all"
+      }
+    },
+    {
+      "profile_name": "run_cpu_fast",
+      "model_path": "exported_model.onnx",
+      "profile_path": "onnxruntime_profiles\\run_cpu_fast.json",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "warmup_iters": 3,
+      "profile_iters": 25,
+      "profiled_iters": 1,
+      "mean_ms": 185.12131199999988,
+      "median_ms": 184.52179999999973,
+      "p95_ms": 193.71468000000024,
+      "settings": {
+        "selected_from_profile": "run_cpu_intra_8",
+        "execution_mode": "sequential",
+        "intra_op_num_threads": 8,
+        "inter_op_num_threads": 0,
+        "graph_optimization_level": "enable_all",
+        "optimized_model_filepath": "optimized_model.onnx"
+      }
+    },
+    {
+      "profile_name": "run_cpu_optimal",
+      "model_path": "optimized_model.onnx",
+      "profile_path": "onnxruntime_profiles\\run_cpu_optimal.json",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "warmup_iters": 3,
+      "profile_iters": 25,
+      "profiled_iters": 1,
+      "mean_ms": 188.98334000000006,
+      "median_ms": 188.3520000000001,
+      "p95_ms": 199.56142000000017,
+      "settings": {
+        "selected_from_profile": "run_cpu_intra_8",
+        "execution_mode": "sequential",
+        "intra_op_num_threads": 8,
+        "inter_op_num_threads": 0,
+        "graph_optimization_level": "disable_all_preoptimized_model"
+      }
+    }
+  ]
+}

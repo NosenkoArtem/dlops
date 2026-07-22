@@ -40,7 +40,7 @@ class Head(nn.Module):
 
         self.linear_fuse = nn.Sequential(nn.Conv2d(embedding_dim * 4, embedding_dim, kernel_size=1, bias=False),
                                          nn.BatchNorm2d(embedding_dim),
-                                         nn.ReLU(inplace=True))
+                                         nn.ReLU(inplace=False))
 
         self.linear_pred = nn.Conv2d(embedding_dim, self.num_classes, kernel_size=1)
         self.apply(self._init_weights)
@@ -63,28 +63,20 @@ class Head(nn.Module):
     def forward(self, x):
         c1, c2, c3, c4 = x
 
-        n, _, h, w = c4.shape
+        n = c4.shape[0]
 
-        _c4 = self.linear_c4(c4).permute(0, 2, 1).reshape(n, -1, int(c4.shape[2]), int(c4.shape[3]))  ## cast to int
+        _c4 = self.linear_c4(c4).permute(0, 2, 1).reshape(n, -1, c4.shape[2], c4.shape[3])
         _c4 = F.interpolate(_c4, size=c1.size()[2:], mode='bilinear', align_corners=False)
 
-        _c3 = self.linear_c3(c3).permute(0, 2, 1).reshape(n, -1, int(c3.shape[2]), int(c3.shape[3]))  ## cast to int
+        _c3 = self.linear_c3(c3).permute(0, 2, 1).reshape(n, -1, c3.shape[2], c3.shape[3])
         _c3 = F.interpolate(_c3, size=c1.size()[2:], mode='bilinear', align_corners=False)
 
-        _c2 = self.linear_c2(c2).permute(0, 2, 1).reshape(n, -1, int(c2.shape[2]), int(c2.shape[3]))  ## cast to int
+        _c2 = self.linear_c2(c2).permute(0, 2, 1).reshape(n, -1, c2.shape[2], c2.shape[3])
         _c2 = F.interpolate(_c2, size=c1.size()[2:], mode='bilinear', align_corners=False)
 
-        _c1 = self.linear_c1(c1).permute(0, 2, 1).reshape(n, -1, int(c1.shape[2]), int(c1.shape[3]))  ## cast to int
+        _c1 = self.linear_c1(c1).permute(0, 2, 1).reshape(n, -1, c1.shape[2], c1.shape[3])
 
-        _c = torch.zeros(n, self.embedding_dim * self.decoder_stages, c1.shape[2], c1.shape[3]).to(c1.device)
-
-        tensor_list = [_c4, _c3, _c2, _c1]
-        start_pos = 0
-        end_pos = self.embedding_dim
-        for i in range(self.decoder_stages):
-            _c[:, start_pos:end_pos, :, :] += tensor_list[i]  ## assignment + inplace
-            start_pos += self.embedding_dim
-            end_pos += self.embedding_dim
+        _c = torch.cat([_c4, _c3, _c2, _c1], dim=1)
 
         x = self.linear_fuse(_c)
         x = self.linear_pred(x)

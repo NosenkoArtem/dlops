@@ -50,8 +50,8 @@ class Attention(nn.Module):
 
         self.dim = dim
         self.num_heads = num_heads
-        head_dim = dim // num_heads
-        self.scale = qk_scale or head_dim ** -0.5
+        self.head_dim = dim // num_heads
+        self.scale = qk_scale or self.head_dim ** -0.5
 
         self.q = nn.Linear(dim, dim, bias=qkv_bias)
         self.kv = nn.Linear(dim, dim * 2, bias=qkv_bias)
@@ -83,30 +83,22 @@ class Attention(nn.Module):
 
     def forward(self, x, H, W):
         B, N, C = x.shape
-        q = self.q(x).reshape(B, N, self.num_heads, int(C / self.num_heads)).permute(0, 2, 1, 3)  ## cast to int
+        q = self.q(x).reshape(B, N, self.num_heads, self.head_dim).permute(0, 2, 1, 3)
         if self.sr_ratio > 1:
             x_ = x.permute(0, 2, 1).reshape(B, C, H, W)
             x_ = self.sr(x_).reshape(B, C, -1).permute(0, 2, 1)
             x_ = self.norm(x_)
-            kv = self.kv(x_).reshape(B, -1, 2, self.num_heads, int(C / self.num_heads)).permute(2, 0, 3, 1,
-                                                                                                4)  ## cast to int
+            kv = self.kv(x_).reshape(B, -1, 2, self.num_heads, self.head_dim).permute(2, 0, 3, 1, 4)
         else:
-            kv = self.kv(x).reshape(B, -1, 2, self.num_heads, int(C / self.num_heads)).permute(2, 0, 3, 1,
-                                                                                               4)  ## cast to int
+            kv = self.kv(x).reshape(B, -1, 2, self.num_heads, self.head_dim).permute(2, 0, 3, 1, 4)
         k, v = kv[0], kv[1]
 
-        attn_n = torch.zeros(B * self.num_heads, q.shape[2], k.shape[2]).to(x.device)
-        torch.matmul(q, k.transpose(-2, -1), out=attn_n)  ## unsupported op
-        attn_n.resize_(B, self.num_heads, q.shape[2], k.shape[2])  ## inplace reshape(const in JIT)
-        attn_n *= self.scale  ## inplace
-        attn_n.exp_()  ## inplace softmax
-        attn_n /= torch.sum(attn_n, dim=-1, keepdim=True)  ## inplace softmax
+        attn = torch.matmul(q, k.transpose(-2, -1))
+        attn = torch.softmax(attn * self.scale, dim=-1)
+        attn = self.attn_drop(attn)
 
-        output = torch.zeros(B * self.num_heads, N, v.shape[3]).to(x.device)
-        torch.matmul(attn_n, v, out=output)  ## unsupported op
-        output.resize_(B, self.num_heads, N, v.shape[3])  ## inplace reshape(const in JIT)
-        output.transpose_(1, 2)  ## inplace transpose
-        x = output.flatten(2)
+        output = torch.matmul(attn, v)
+        x = output.transpose(1, 2).reshape(B, N, C)
 
         x = self.proj(x)
         x = self.proj_drop(x)
@@ -146,8 +138,8 @@ class Block(nn.Module):
                 m.bias.data.zero_()
 
     def forward(self, x, H, W):
-        x += self.attn(self.norm1(x), H, W)  # inplace add
-        x += self.mlp(self.norm2(x), H, W)  # inplace add
+        x = x + self.attn(self.norm1(x), H, W)
+        x = x + self.mlp(self.norm2(x), H, W)
 
         return x
 
